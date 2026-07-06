@@ -1,4 +1,5 @@
 from datetime import date, time, timedelta
+import random
 
 from django.core.management.base import BaseCommand
 from django.db import connection
@@ -206,10 +207,39 @@ class Command(BaseCommand):
             default=7,
             help='Number of days from today to create bus services for (default: 7).',
         )
+        parser.add_argument(
+            '--past-days',
+            type=int,
+            default=30,
+            help='How far back to pick random past dates from (default: 30).',
+        )
+        parser.add_argument(
+            '--random-past-count',
+            type=int,
+            default=12,
+            help='How many random past dates to create (default: 12).',
+        )
+        parser.add_argument(
+            '--seed',
+            type=int,
+            default=42,
+            help='Random seed so past dates stay consistent across runs (default: 42).',
+        )
 
     def handle(self, *args, **options):
         days = options['days']
-        service_dates = [date.today() + timedelta(days=offset) for offset in range(days)]
+        past_days = options['past_days']
+        random_past_count = options['random_past_count']
+        random.seed(options['seed'])
+
+        today = date.today()
+        future_dates = [today + timedelta(days=offset) for offset in range(days)]
+
+        past_pool = [today - timedelta(days=offset) for offset in range(1, past_days + 1)]
+        count = min(random_past_count, len(past_pool))
+        random_past_dates = sorted(random.sample(past_pool, count))
+
+        service_dates = sorted(set(random_past_dates + future_dates))
 
         drivers = self._seed_staff(Staff.Role.DRIVER, DRIVERS)
         conductors = self._seed_staff(Staff.Role.CONDUCTOR, CONDUCTORS)
@@ -285,6 +315,10 @@ class Command(BaseCommand):
             f'Seed complete: {routes_created} new routes, {buses_created} new buses, '
             f'{assignments_created} new staff assignments.'
         ))
+        self.stdout.write(
+            f'Service dates used: {service_dates[0]} to {service_dates[-1]} '
+            f'({len(service_dates)} dates, {len(random_past_dates)} random past dates).'
+        )
         self.stdout.write(
             f'Total in DB — Routes: {Route.objects.count()}, '
             f'Buses: {Bus.objects.count()}, Staff: {Staff.objects.count()}'

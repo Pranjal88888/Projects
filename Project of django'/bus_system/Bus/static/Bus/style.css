@@ -9,13 +9,42 @@
     text-align: center;
 }
 
+.view-staff {
+    font-size: 25px;
+    text-align: center;
+}
+
+.view-staff a {
+    color: rgb(104, 0, 201);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 1s;
+}
+
+.view-staff a:hover {
+    opacity: 0.7;
+    transition: 1s;
+    text-decoration: underline;
+}
+
 .input-text {
     margin-left: 200px;
     font-size: 20px;
 }
 
+
 .input {
     margin-left: 260px;
+    margin-top: -48px;
+}
+
+.input-text2 {
+    margin-left: 200px;
+    font-size: 20px;
+}
+
+.input2 {
+    margin-left: 320px;
     margin-top: -40px;
 }
 

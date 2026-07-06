@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bus Staff Assignments</title>
+    <link rel="stylesheet" href="{% static 'Bus/style.css' %}">
+</head>
+<body>
+    <p class="head">Bus Staff Assignments</p>
+    <p class="choose">Check bus crew by date and bus number</p>
+
+    <form method="get">
+        <p class="date">
+            <label for="date">Select a Date:</label>
+            <input type="date" id="date" name="date" value="{{ selected_date }}">
+        </p>
+
+        <p class="input-text2">Bus Number :</p>
+        <p class="input2">
+            <input type="number" name="bus_no" value="{{ bus_no }}" placeholder="Enter bus number">
+        </p>
+
+        <br><br>
+        <button type="submit" class="search" name="search" value="1">Search Assignments</button>
+    </form>
+
+    {% if searched %}
+    <div class="results-section">
+        <p class="results-count">{{ assignment_count }} assignment{{ assignment_count|pluralize }} found</p>
+
+        {% if assignments %}
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Bus No</th>
+                    <th>Conductor</th>
+                    <th>Driver</th>
+                    <th>Cleaner</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for assignment in assignments %}
+                <tr>
+                    <td>{{ assignment.date }}</td>
+                    <td>{{ assignment.bus.bus_no }}</td>
+                    <td>{{ assignment.conductor|default:"—" }}</td>
+                    <td>{{ assignment.driver|default:"—" }}</td>
+                    <td>{{ assignment.cleaner|default:"—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-results">No assignment data found for the selected filters.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</body>
+</html>

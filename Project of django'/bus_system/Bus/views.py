@@ -1,7 +1,8 @@
 from django.db.models import Prefetch
 from django.shortcuts import render
+from django.utils import timezone
 
-from Bus.models import Bus, Route, RouteStop
+from Bus.models import Bus, DailyAssignment, Route, RouteStop
 
 
 def _format_time(value):
@@ -112,3 +113,34 @@ def home_search(request):
         'result_count': result_count,
     }
     return render(request, 'Bus/home.html', context)
+
+
+def assignment_list(request):
+    selected_date = request.GET.get('date', '').strip()
+    bus_no = request.GET.get('bus_no', '').strip()
+    searched = 'search' in request.GET
+
+    assignments = DailyAssignment.objects.select_related(
+        'bus', 'driver', 'conductor', 'cleaner'
+    )
+
+    if searched:
+        if selected_date:
+            assignments = assignments.filter(date=selected_date)
+        else:
+            today = timezone.localdate()
+            assignments = assignments.filter(date__lte=today)
+
+        if bus_no:
+            assignments = assignments.filter(bus__bus_no=bus_no)
+
+    assignments = assignments.order_by('-date', 'bus__bus_no')
+
+    context = {
+        'selected_date': selected_date,
+        'bus_no': bus_no,
+        'searched': searched,
+        'assignment_count': assignments.count() if searched else 0,
+        'assignments': assignments if searched else [],
+    }
+    return render(request, 'Bus/assignments.html', context)
