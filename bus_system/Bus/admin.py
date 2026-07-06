@@ -34,8 +34,11 @@ class RouteAdmin(admin.ModelAdmin):
 
 @admin.register(Bus)
 class BusAdmin(admin.ModelAdmin):
-    list_display = ('date', 'bus_no', 'chassis_no', 'model', 'route', 'depo', 'current_driver')
-    list_display_links = ('bus_no', 'chassis_no')
+    list_display = (
+        'date', 'bus_no', 'route', 'depo', 'pickup_location',
+        'departure_time', 'arrival_time', 'destination_reaching_time', 'current_driver',
+    )
+    list_display_links = ('bus_no',)
     list_filter = ('date', 'depo', 'route')
     search_fields = (
         'bus_no',

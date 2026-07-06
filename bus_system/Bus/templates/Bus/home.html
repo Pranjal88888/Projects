@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search</title>
+    <link rel="stylesheet" href="{% static 'Bus/style.css' %}">
+</head>
+<body>
+    <p class="head">Cat Buss</p>
+    <p class="choose">Choose the Route and Date</p>
+
+    <form method="get">
+        <p class="input-text">Input :</p>
+        <p class="input">
+            From <input type="text" name="from_place" value="{{ from_place }}" placeholder="Starting place">
+            To <input type="text" name="to_place" value="{{ to_place }}" placeholder="Destination">
+        </p>
+
+        <p class="date">
+            <label for="date">Select a Date:</label>
+            <input type="date" id="date" name="date" value="{{ date }}">
+        </p>
+
+        <br><br>
+        <button type="submit" class="search" name="search" value="1">Search</button>
+    </form>
+
+    {% if searched %}
+    <div class="results-section">
+        <p class="results-count">{{ result_count }} bus{{ result_count|pluralize }} found</p>
+
+        {% if results %}
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>Bus No</th>
+                    <th>Date</th>
+                    <th>From → To</th>
+                    <th>Full Route Stops</th>
+                    <th>Departure Time</th>
+                    <th>Arrival Time</th>
+                    <th>Pickup Location</th>
+                    <th>Destination Reaching Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in results %}
+                <tr>
+                    <td>{{ item.bus.bus_no }}</td>
+                    <td>{{ item.bus.date }}</td>
+                    <td>{{ item.from_name }} → {{ item.to_name }}</td>
+                    <td class="route-stops">{{ item.route_stops }}</td>
+                    <td>{{ item.departure_time }}</td>
+                    <td>{{ item.arrival_time }}</td>
+                    <td>{{ item.pickup_location }}</td>
+                    <td>{{ item.destination_reaching_time }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="no-results">No buses available for this route and date.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</body>
+</html>

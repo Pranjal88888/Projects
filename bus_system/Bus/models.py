@@ -41,12 +41,20 @@ class Bus(models.Model):
         related_name='buses',
     )
     depo = models.CharField(max_length=100)
+    departure_time = models.TimeField(blank=True, null=True)
+    arrival_time = models.TimeField(blank=True, null=True)
+    pickup_location = models.CharField(max_length=100, blank=True, default='')
+    destination_reaching_time = models.TimeField(blank=True, null=True)
 
     class Meta:
         ordering = ['-date', 'bus_no']
 
     def __str__(self):
         return f"Bus {self.bus_no}"
+
+    @property
+    def pickup_point(self):
+        return self.pickup_location or self.depo
 
 
 class Staff(models.Model):
