@@ -136,3 +136,75 @@
     font-size: 18px;
     padding: 2rem;
 }
+
+.timetable-but {
+    font-size: 25px;
+    text-align: center;
+}
+
+.timetable-but a {
+    color: rgb(0, 195, 209);
+    text-decoration: none;
+    font-weight: bold;
+    transition: 1s;
+}
+
+.timetable-but a:hover {
+    opacity: 0.7;
+    transition: 1s;
+    text-decoration: underline;
+}
+
+.timetable-card {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.timetable-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.timetable-route {
+    font-size: 15px;
+    color: #444;
+    margin-bottom: 0.35rem;
+}
+
+.stop-table {
+    margin-top: 0.75rem;
+}
+
+.city-text {
+    margin-left: 200px;
+    font-size: 20px;
+    color: red;              /* label color */
+}
+
+.input input {
+    color: blue;             /* typed text color */
+    border-color: green;     /* border color */
+}
+
+.input input::placeholder {
+    color: orange;           /* placeholder color */
+}
+
+.timetable-page .city-text {
+    color: rgb(0, 0, 0);
+    margin-left: 150px;
+}
+
+.timetable-page .input input {
+    color: rgb(0, 0, 0);
+    border: 2px solid rgb(87, 87, 87);
+}
+
+.timetable-page .input input::placeholder {
+    color: rgb(87, 87, 87);
+}

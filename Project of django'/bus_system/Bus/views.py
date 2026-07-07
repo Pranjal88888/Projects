@@ -1,3 +1,5 @@
+from datetime import date, datetime, timedelta
+
 from django.db.models import Prefetch
 from django.shortcuts import render
 from django.utils import timezone
@@ -44,6 +46,87 @@ def _route_ids_between(from_place, to_place):
                 matching_ids.append(route.id)
 
     return matching_ids
+
+
+def _route_ids_for_city(city):
+    city = city.strip().lower()
+    matching_ids = []
+
+    routes = Route.objects.prefetch_related(
+        Prefetch('stops', queryset=RouteStop.objects.order_by('stop_number'))
+    )
+
+    for route in routes:
+        # Timetable city search means buses starting/running from that city.
+        # Do not include routes where city appears only as destination.
+        if city in route.start_point.lower():
+            matching_ids.append(route.id)
+            continue
+
+        if any(city in stop.stop_name.lower() for stop in route.stops.all()[:2]):
+            matching_ids.append(route.id)
+
+    return matching_ids
+
+
+def _build_stop_schedule(bus, stops):
+    if not stops:
+        return []
+
+    if not bus.departure_time:
+        return [
+            {
+                'stop_number': stop.stop_number,
+                'stop_name': stop.stop_name,
+                'arrival_time': '—',
+            }
+            for stop in stops
+        ]
+
+    end_time = bus.destination_reaching_time or bus.arrival_time
+    if not end_time:
+        return [
+            {
+                'stop_number': stop.stop_number,
+                'stop_name': stop.stop_name,
+                'arrival_time': _format_time(bus.departure_time) if index == 0 else '—',
+            }
+            for index, stop in enumerate(stops)
+        ]
+
+    start = datetime.combine(date.today(), bus.departure_time)
+    end = datetime.combine(date.today(), end_time)
+    if end < start:
+        end += timedelta(days=1)
+
+    total_stops = len(stops)
+    gap = (end - start) / (total_stops - 1) if total_stops > 1 else timedelta(0)
+
+    schedule = []
+    for index, stop in enumerate(stops):
+        stop_time = start + (gap * index)
+        schedule.append({
+            'stop_number': stop.stop_number,
+            'stop_name': stop.stop_name,
+            'arrival_time': stop_time.strftime('%I:%M %p'),
+        })
+    return schedule
+
+
+def _build_timetable_result(bus):
+    route = bus.route
+    stops = list(route.stops.all()) if route else []
+
+    return {
+        'bus': bus,
+        'bus_no': bus.bus_no,
+        'route_name': route.name if route else '—',
+        'start_point': route.start_point if route else '—',
+        'end_point': route.end_point if route else '—',
+        'departure_time': _format_time(bus.departure_time),
+        'arrival_time': _format_time(bus.arrival_time),
+        'stop_schedule': _build_stop_schedule(bus, stops),
+    }
 
 
 def _resolve_stop_name(stops, place):
@@ -144,3 +227,35 @@ def assignment_list(request):
         'assignments': assignments if searched else [],
     }
     return render(request, 'Bus/assignments.html', context)
+
+
+def timetable_search(request):
+    city = request.GET.get('city', '').strip()
+    searched = 'search' in request.GET
+
+    results = []
+    result_count = 0
+
+    if searched and city:
+        route_ids = _route_ids_for_city(city)
+        buses = Bus.objects.select_related('route').prefetch_related(
+            Prefetch('route__stops', queryset=RouteStop.objects.order_by('stop_number'))
+        ).filter(route_id__in=route_ids).order_by('bus_no', '-date')
+
+        seen_bus_nos = set()
+        unique_buses = []
+        for bus in buses:
+            if bus.bus_no not in seen_bus_nos:
+                seen_bus_nos.add(bus.bus_no)
+                unique_buses.append(bus)
+
+        results = [_build_timetable_result(bus) for bus in unique_buses]
+        result_count = len(results)
+
+    context = {
+        'city': city,
+        'searched': searched,
+        'results': results,
+        'result_count': result_count,
+    }
+    return render(request, 'Bus/timetable.html', context)

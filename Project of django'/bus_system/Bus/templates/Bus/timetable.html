@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bus Timetable</title>
+    <link rel="stylesheet" href="{% static 'Bus/style.css' %}?v=3">
+</head>
+<body class="timetable-page">
+    <p class="head">Bus Timetable</p>
+    <p class="choose">Search buses by city name</p>
+
+    <p class="back-button"><a href="{% url 'home' %}">Back to Home</a></p>
+
+    <form method="get">
+        <p class="city-text">City Name :</p>
+        <p class="input">
+            <input type="text" name="city" value="{{ city }}" placeholder="e.g. Ahmedabad, Sector 30, Surat">
+        </p>
+
+        <br><br>
+        <button type="submit" class="search" name="search" value="1">Search Timetable</button>
+    </form>
+
+    {% if searched %}
+    <div class="results-section">
+        <p class="results-count">{{ result_count }} bus{{ result_count|pluralize }} found for "{{ city }}"</p>
+
+        {% if results %}
+        {% for item in results %}
+        <div class="timetable-card">
+            <p class="timetable-title">Bus No: {{ item.bus_no }} — {{ item.route_name }}</p>
+            <p class="timetable-route">
+                <strong>Start:</strong> {{ item.start_point }}
+                &nbsp;|&nbsp;
+                <strong>End:</strong> {{ item.end_point }}
+            </p>
+            <p class="timetable-route">
+                <strong>Departure:</strong> {{ item.departure_time }}
+                &nbsp;|&nbsp;
+                <strong>Final Arrival:</strong> {{ item.arrival_time }}
+            </p>
+
+            <table class="results-table stop-table">
+                <thead>
+                    <tr>
+                        <th>Stop No</th>
+                        <th>Stop Name</th>
+                        <th>Arrival Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stop in item.stop_schedule %}
+                    <tr>
+                        <td>{{ stop.stop_number }}</td>
+                        <td>{{ stop.stop_name }}</td>
+                        <td>{{ stop.arrival_time }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="no-results">No buses found for this city.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</body>
+</html>

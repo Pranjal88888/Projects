@@ -158,6 +158,127 @@ ROUTES = [
             {'bus_no': 88, 'model': 'Tata Marcopolo', 'dep': '16:45', 'arr': '18:30', 'dest': '18:15'},
         ],
     },
+    {
+        'name': 'Mumbai to Pune',
+        'start_point': 'Mumbai',
+        'end_point': 'Pune',
+        'depo': 'Mumbai Central Depot',
+        'stops': ['Mumbai Central', 'Chembur', 'Panvel', 'Lonavala', 'Pune Station'],
+        'services': [
+            {'bus_no': 301, 'model': 'Volvo Multi-Axle', 'dep': '06:15', 'arr': '10:00', 'dest': '09:45'},
+            {'bus_no': 312, 'model': 'Scania Intercity', 'dep': '15:00', 'arr': '18:45', 'dest': '18:30'},
+        ],
+    },
+    {
+        'name': 'Delhi to Jaipur',
+        'start_point': 'Delhi',
+        'end_point': 'Jaipur',
+        'depo': 'Kashmere Gate Depot',
+        'stops': ['Delhi ISBT', 'Gurugram', 'Neemrana', 'Kotputli', 'Jaipur Sindhi Camp'],
+        'services': [
+            {'bus_no': 325, 'model': 'Ashok Leyland JanBus', 'dep': '07:00', 'arr': '12:30', 'dest': '12:15'},
+            {'bus_no': 338, 'model': 'Tata Marcopolo', 'dep': '20:00', 'arr': '01:30', 'dest': '01:15'},
+        ],
+    },
+    {
+        'name': 'Jaipur City Center to Amer Fort',
+        'start_point': 'Jaipur',
+        'end_point': 'Amer Fort',
+        'depo': 'Jaipur Sindhi Camp Depot',
+        'stops': ['Jaipur Sindhi Camp', 'MI Road', 'Badi Chaupar', 'Jal Mahal', 'Amer Fort'],
+        'services': [
+            {'bus_no': 526, 'model': 'Tata Starbus', 'dep': '06:30', 'arr': '08:00', 'dest': '07:50'},
+            {'bus_no': 539, 'model': 'Ashok Leyland Viking', 'dep': '16:00', 'arr': '17:30', 'dest': '17:20'},
+        ],
+    },
+    {
+        'name': 'Jaipur Railway Station to Mansarovar',
+        'start_point': 'Jaipur',
+        'end_point': 'Mansarovar',
+        'depo': 'Jaipur Sindhi Camp Depot',
+        'stops': ['Jaipur Railway Station', 'Ajmer Road', 'Sodala', 'Gopalpura', 'Mansarovar'],
+        'services': [
+            {'bus_no': 548, 'model': 'Tata Marcopolo', 'dep': '07:15', 'arr': '08:45', 'dest': '08:35'},
+            {'bus_no': 557, 'model': 'Ashok Leyland JanBus', 'dep': '18:00', 'arr': '19:30', 'dest': '19:20'},
+        ],
+    },
+    {
+        'name': 'Bengaluru to Mysuru',
+        'start_point': 'Bengaluru',
+        'end_point': 'Mysuru',
+        'depo': 'Kempegowda Bus Station',
+        'stops': ['Majestic', 'Ramanagara', 'Mandya', 'Srirangapatna', 'Mysuru'],
+        'services': [
+            {'bus_no': 351, 'model': 'Tata Starbus', 'dep': '05:45', 'arr': '09:30', 'dest': '09:15'},
+            {'bus_no': 363, 'model': 'Ashok Leyland Viking', 'dep': '17:15', 'arr': '21:00', 'dest': '20:45'},
+        ],
+    },
+    {
+        'name': 'Chennai to Coimbatore',
+        'start_point': 'Chennai',
+        'end_point': 'Coimbatore',
+        'depo': 'Chennai Mofussil Depot',
+        'stops': ['Koyambedu', 'Vellore', 'Salem', 'Erode', 'Coimbatore'],
+        'services': [
+            {'bus_no': 377, 'model': 'Volvo Sleeper', 'dep': '21:00', 'arr': '05:30', 'dest': '05:15'},
+            {'bus_no': 389, 'model': 'Scania Intercity', 'dep': '09:00', 'arr': '17:30', 'dest': '17:15'},
+        ],
+    },
+    {
+        'name': 'Kolkata to Durgapur',
+        'start_point': 'Kolkata',
+        'end_point': 'Durgapur',
+        'depo': 'Esplanade Depot',
+        'stops': ['Esplanade', 'Dankuni', 'Burdwan', 'Panagarh', 'Durgapur'],
+        'services': [
+            {'bus_no': 402, 'model': 'Tata Marcopolo', 'dep': '06:30', 'arr': '11:00', 'dest': '10:45'},
+            {'bus_no': 415, 'model': 'Ashok Leyland JanBus', 'dep': '14:00', 'arr': '18:30', 'dest': '18:15'},
+        ],
+    },
+    {
+        'name': 'Hyderabad to Vijayawada',
+        'start_point': 'Hyderabad',
+        'end_point': 'Vijayawada',
+        'depo': 'MGBS Hyderabad',
+        'stops': ['MGBS', 'Suryapet', 'Kodad', 'Nandigama', 'Vijayawada'],
+        'services': [
+            {'bus_no': 426, 'model': 'Volvo Multi-Axle', 'dep': '07:30', 'arr': '13:00', 'dest': '12:45'},
+            {'bus_no': 439, 'model': 'Tata Starbus', 'dep': '19:00', 'arr': '00:30', 'dest': '00:15'},
+        ],
+    },
+    {
+        'name': 'Lucknow to Kanpur',
+        'start_point': 'Lucknow',
+        'end_point': 'Kanpur',
+        'depo': 'Alambagh Depot',
+        'stops': ['Alambagh', 'Amausi', 'Unnao', 'Jajmau', 'Kanpur'],
+        'services': [
+            {'bus_no': 451, 'model': 'Ashok Leyland Viking', 'dep': '06:00', 'arr': '08:30', 'dest': '08:15'},
+            {'bus_no': 462, 'model': 'Tata Marcopolo', 'dep': '17:00', 'arr': '19:30', 'dest': '19:15'},
+        ],
+    },
+    {
+        'name': 'Patna to Ranchi',
+        'start_point': 'Patna',
+        'end_point': 'Ranchi',
+        'depo': 'Mithapur Depot',
+        'stops': ['Mithapur', 'Jehanabad', 'Gaya', 'Hazaribagh', 'Ranchi'],
+        'services': [
+            {'bus_no': 478, 'model': 'Scania Intercity', 'dep': '08:00', 'arr': '15:00', 'dest': '14:45'},
+            {'bus_no': 489, 'model': 'Ashok Leyland JanBus', 'dep': '22:00', 'arr': '05:00', 'dest': '04:45'},
+        ],
+    },
+    {
+        'name': 'Guwahati to Shillong',
+        'start_point': 'Guwahati',
+        'end_point': 'Shillong',
+        'depo': 'Paltan Bazar Depot',
+        'stops': ['Paltan Bazar', 'Jorabat', 'Umiam', 'Police Bazar', 'Shillong'],
+        'services': [
+            {'bus_no': 503, 'model': 'Tata Starbus', 'dep': '07:00', 'arr': '10:15', 'dest': '10:00'},
+            {'bus_no': 514, 'model': 'Ashok Leyland Viking', 'dep': '15:30', 'arr': '18:45', 'dest': '18:30'},
+        ],
+    },
 ]
 
 DRIVERS = [
