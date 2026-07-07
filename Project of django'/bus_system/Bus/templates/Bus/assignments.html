@@ -2,62 +2,75 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Bus Staff Assignments</title>
-    <link rel="stylesheet" href="{% static 'Bus/style.css' %}">
+    <title>Cat Buss - Staff Assignments</title>
+    <link rel="stylesheet" href="{% static 'Bus/style.css' %}?v=4">
 </head>
-<body>
-    <p class="head">Bus Staff Assignments</p>
-    <p class="choose">Check bus crew by date and bus number</p>
+<body class="app-page">
+    <header class="topbar">
+        <div class="brand">Cat Buss</div>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home Search</a>
+            <a class="active" href="{% url 'assignments' %}">Staff Assignments</a>
+            <a href="{% url 'timetable' %}">Timetable</a>
+        </nav>
+    </header>
 
-    <form method="get">
-        <p class="date">
-            <label for="date">Select a Date:</label>
-            <input type="date" id="date" name="date" value="{{ selected_date }}">
-        </p>
+    <main class="page-container">
+        <section class="hero">
+            <h1>Bus Staff Assignments</h1>
+            <p>Check conductor, driver, and cleaner by date or bus number.</p>
+        </section>
 
-        <p class="input-text2">Bus Number :</p>
-        <p class="input2">
-            <input type="number" name="bus_no" value="{{ bus_no }}" placeholder="Enter bus number">
-        </p>
+        <section class="card">
+            <form method="get" class="search-form">
+                <div class="form-grid compact-grid">
+                    <div class="field">
+                        <label for="date">Select Date</label>
+                        <input type="date" id="date" name="date" value="{{ selected_date }}">
+                    </div>
+                    <div class="field">
+                        <label for="bus_no">Bus Number</label>
+                        <input id="bus_no" type="number" name="bus_no" value="{{ bus_no }}" placeholder="Enter bus number">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" name="search" value="1">Search Assignments</button>
+            </form>
+        </section>
 
-        <br><br>
-        <button type="submit" class="search" name="search" value="1">Search Assignments</button>
-    </form>
+        {% if searched %}
+        <section class="results-section">
+            <p class="results-count">{{ assignment_count }} assignment{{ assignment_count|pluralize }} found</p>
 
-    {% if searched %}
-    <div class="results-section">
-        <p class="results-count">{{ assignment_count }} assignment{{ assignment_count|pluralize }} found</p>
-
-        {% if assignments %}
-        <table class="results-table">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Bus No</th>
-                    <th>Conductor</th>
-                    <th>Driver</th>
-                    <th>Cleaner</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for assignment in assignments %}
-                <tr>
-                    <td>{{ assignment.date }}</td>
-                    <td>{{ assignment.bus.bus_no }}</td>
-                    <td>{{ assignment.conductor|default:"—" }}</td>
-                    <td>{{ assignment.driver|default:"—" }}</td>
-                    <td>{{ assignment.cleaner|default:"—" }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        {% else %}
-        <p class="no-results">No assignment data found for the selected filters.</p>
+            {% if assignments %}
+            <div class="table-wrap">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Bus No</th>
+                            <th>Conductor</th>
+                            <th>Driver</th>
+                            <th>Cleaner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assignment in assignments %}
+                        <tr>
+                            <td>{{ assignment.date }}</td>
+                            <td>{{ assignment.bus.bus_no }}</td>
+                            <td>{{ assignment.conductor|default:"—" }}</td>
+                            <td>{{ assignment.driver|default:"—" }}</td>
+                            <td>{{ assignment.cleaner|default:"—" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="no-results">No assignment data found for the selected filters.</p>
+            {% endif %}
+        </section>
         {% endif %}
-    </div>
-    {% endif %}
-
-    <p class="back-button"><a href="{% url 'home' %}">Back to Home</a></p>
-    
+    </main>
 </body>
 </html>

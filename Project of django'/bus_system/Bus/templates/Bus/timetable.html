@@ -2,68 +2,75 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Bus Timetable</title>
-    <link rel="stylesheet" href="{% static 'Bus/style.css' %}?v=3">
+    <title>Cat Buss - Timetable</title>
+    <link rel="stylesheet" href="{% static 'Bus/style.css' %}?v=4">
 </head>
-<body class="timetable-page">
-    <p class="head">Bus Timetable</p>
-    <p class="choose">Search buses by city name</p>
+<body class="app-page">
+    <header class="topbar">
+        <div class="brand">Cat Buss</div>
+        <nav class="nav-links">
+            <a href="{% url 'home' %}">Home Search</a>
+            <a href="{% url 'assignments' %}">Staff Assignments</a>
+            <a class="active" href="{% url 'timetable' %}">Timetable</a>
+        </nav>
+    </header>
 
-    <p class="back-button"><a href="{% url 'home' %}">Back to Home</a></p>
+    <main class="page-container">
+        <section class="hero">
+            <h1>City Timetable</h1>
+            <p>Search buses running from your city with stop-wise schedule.</p>
+        </section>
 
-    <form method="get">
-        <p class="city-text">City Name :</p>
-        <p class="input">
-            <input type="text" name="city" value="{{ city }}" placeholder="e.g. Ahmedabad, Sector 30, Surat">
-        </p>
+        <section class="card">
+            <form method="get" class="search-form">
+                <div class="form-grid compact-grid">
+                    <div class="field">
+                        <label for="city">City Name</label>
+                        <input id="city" type="text" name="city" value="{{ city }}" placeholder="e.g. Jaipur, Ahmedabad, Mumbai">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" name="search" value="1">Search Timetable</button>
+            </form>
+        </section>
 
-        <br><br>
-        <button type="submit" class="search" name="search" value="1">Search Timetable</button>
-    </form>
+        {% if searched %}
+        <section class="results-section">
+            <p class="results-count">{{ result_count }} bus{{ result_count|pluralize }} found for "{{ city }}"</p>
 
-    {% if searched %}
-    <div class="results-section">
-        <p class="results-count">{{ result_count }} bus{{ result_count|pluralize }} found for "{{ city }}"</p>
+            {% if results %}
+            {% for item in results %}
+            <article class="timetable-card">
+                <p class="timetable-title">Bus {{ item.bus_no }} - {{ item.route_name }}</p>
+                <p class="timetable-route"><strong>Start:</strong> {{ item.start_point }} | <strong>End:</strong> {{ item.end_point }}</p>
+                <p class="timetable-route"><strong>Departure:</strong> {{ item.departure_time }} | <strong>Final Arrival:</strong> {{ item.arrival_time }}</p>
 
-        {% if results %}
-        {% for item in results %}
-        <div class="timetable-card">
-            <p class="timetable-title">Bus No: {{ item.bus_no }} — {{ item.route_name }}</p>
-            <p class="timetable-route">
-                <strong>Start:</strong> {{ item.start_point }}
-                &nbsp;|&nbsp;
-                <strong>End:</strong> {{ item.end_point }}
-            </p>
-            <p class="timetable-route">
-                <strong>Departure:</strong> {{ item.departure_time }}
-                &nbsp;|&nbsp;
-                <strong>Final Arrival:</strong> {{ item.arrival_time }}
-            </p>
-
-            <table class="results-table stop-table">
-                <thead>
-                    <tr>
-                        <th>Stop No</th>
-                        <th>Stop Name</th>
-                        <th>Arrival Time</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for stop in item.stop_schedule %}
-                    <tr>
-                        <td>{{ stop.stop_number }}</td>
-                        <td>{{ stop.stop_name }}</td>
-                        <td>{{ stop.arrival_time }}</td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-        {% endfor %}
-        {% else %}
-        <p class="no-results">No buses found for this city.</p>
+                <div class="table-wrap">
+                    <table class="results-table stop-table">
+                        <thead>
+                            <tr>
+                                <th>Stop No</th>
+                                <th>Stop Name</th>
+                                <th>Arrival Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stop in item.stop_schedule %}
+                            <tr>
+                                <td>{{ stop.stop_number }}</td>
+                                <td>{{ stop.stop_name }}</td>
+                                <td>{{ stop.arrival_time }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+            {% endfor %}
+            {% else %}
+            <p class="no-results">No buses found for this city.</p>
+            {% endif %}
+        </section>
         {% endif %}
-    </div>
-    {% endif %}
+    </main>
 </body>
 </html>
